@@ -1,26 +1,52 @@
-export default function About() {
-    return (
-        <section id="about" className="py-20 bg-white">
-            <div className="container mx-auto px-6">
-                <h2 className="text-3xl font-bold mb-10 text-center text-lilac-700 text-black">
-                    Sobre Nosotros
-                </h2>
+import Image from "next/image";
+import alfombra from "./images/salon2.jpg";
+import fiesta from "./images/salon6.jpg";
 
-                <div className="max-w-2xl mx-auto text-center text-lilac-700">
-                    <p className="text-gray-600 leading-relaxed mb-6">
-                        En Tauro&apos;s, nos especializamos en crear experiencias memorables
-                        para cada tipo de evento. Ya sea una boda, un cumpleaños, un evento corporativo o
-                        cualquier celebración especial, nuestro compromiso es ofrecer un espacio único y un
-                        servicio excepcional que supere las expectativas de nuestros clientes.
-                    </p>
-                    <h3 className="text-xl font-semibold text-gray-800 mb-4">Misión 🎯</h3>
-                    <p className="text-gray-600 leading-relaxed mb-6">
-                        Nuestra misión es ofrecer un espacio versátil y elegante, acompañado de un servicio de
-                        calidad que haga que cada evento sea único. Nos enfocamos en la atención personalizada, adaptándonos
-                        a las necesidades de nuestros clientes para crear el ambiente perfecto para su celebración.
-                    </p>
-                </div>
-            </div>
-        </section>
-    )
+export default function About() {
+  return (
+    <section id="about" className="scroll-mt-16 bg-white py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div>
+          <h2 className="mb-6 text-4xl font-bold text-[#1d0f16] md:text-5xl">Sobre nosotros</h2>
+          <p className="mb-10 text-lg leading-relaxed text-gray-600">
+            En Tauro&apos;s nos especializamos en crear experiencias memorables. Ya sea una boda, un
+            cumpleaños, un evento corporativo o cualquier celebración especial, nuestro compromiso es
+            ofrecer un espacio único y un servicio excepcional que supere tus expectativas.
+          </p>
+
+          <div className="rounded-3xl bg-[#1d0f16] p-8 text-white">
+            <h3 className="mb-3 text-2xl font-bold text-rose-300">Nuestra misión</h3>
+            <p className="leading-relaxed text-rose-50">
+              Ofrecer un espacio versátil y elegante, con un servicio de calidad y atención
+              personalizada, adaptándonos a lo que necesitás para crear el ambiente perfecto para tu
+              celebración.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 pb-10">
+          <div className="relative aspect-[3/5] overflow-hidden rounded-3xl">
+            <Image
+              src={alfombra}
+              alt="Alfombra roja preparada para una ceremonia"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[3/5] translate-y-10 overflow-hidden rounded-3xl">
+            <Image
+              src={fiesta}
+              alt="Decoración de cumpleaños con pista iluminada"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

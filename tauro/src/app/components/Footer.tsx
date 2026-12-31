@@ -4,9 +4,9 @@ import Link from "next/link"
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-800 text-white py-8">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center">
+    <footer className="bg-[#1d0f16] text-white pt-8 pb-24 md:pb-8">
+      <div className="container mx-auto px-6 md:pr-24">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-center">
           <div className="mb-4 md:mb-0">
             <p>&copy; {new Date().getFullYear()} Tauro&apos;s. Todos los derechos reservados.</p>
           </div>

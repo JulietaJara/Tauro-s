@@ -1,7 +1,6 @@
 "use client"
 
 import { Bot, User, ArrowLeft, X } from "lucide-react"
-import  Button  from "./ui/button"
 import { cn } from "../lib/utils"
 import { useEffect, useState, useRef } from "react"
 
@@ -9,6 +8,7 @@ type Message = {
   id: string
   role: "user" | "assistant"
   content: string
+  tema?: string 
 }
 
 interface ChatBotProps {
@@ -20,6 +20,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
   const [isTyping, setIsTyping] = useState(false)
   const [showOptions, setShowOptions] = useState(true)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const listaRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (messages.length === 0) {
@@ -27,25 +28,33 @@ export default function ChatBot({ onClose }: ChatBotProps) {
         {
           id: "initial-message",
           role: "assistant",
-          content: "¡Hola! Para continuar, elegí una de las siguientes opciones 👇",
+          content: "¡Hola! Soy Caramelo 👋 ¿Qué querés festejar?",
         },
       ])
     }
   }, [messages])
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages, showOptions, isTyping])
+    if (messages.length < 2) return
+    const respuestas = listaRef.current?.querySelectorAll("[data-respuesta]")
+    const ultima = respuestas?.[respuestas.length - 1]
+    // La info se muestra desde el título, para no tener que subir a buscarlo
+    if (ultima && !isTyping && messages[messages.length - 1].role === "assistant") {
+      ultima.scrollIntoView({ behavior: "smooth", block: "start" })
+    } else {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+    }
+  }, [messages, isTyping])
 
   const options = [
-    { id: "A", label: "Cumpleaños infantil" },
-    { id: "B", label: "Fiestas Adultos" },
-    { id: "C", label: "Egresados" },
-    { id: "D", label: "Egresaditos" },
-    { id: "E", label: "Matinee" },
-    { id: "F", label: "Baby Shower" },
-    { id: "G", label: "Primer añito" },
-    { id: "H", label: "Quincho y pileta" },
+    { id: "A", label: "Cumpleaños infantil", icono: "🎈" },
+    { id: "B", label: "Fiestas Adultos", icono: "🥂" },
+    { id: "C", label: "Egresados", icono: "🎓" },
+    { id: "D", label: "Egresaditos", icono: "🖍️" },
+    { id: "E", label: "Matinee", icono: "🪩" },
+    { id: "F", label: "Baby Shower", icono: "🍼" },
+    { id: "G", label: "Primer añito", icono: "🎂" },
+    { id: "H", label: "Quincho y pileta", icono: "🏊" },
   ]
 
   const responses: Record<string, string> = {
@@ -267,6 +276,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
       const botMessage = {
         id: (Date.now() + 1).toString(),
         role: "assistant" as const,
+        tema: selectedOption?.label,
         content: responses[option] || "No entiendo esa opción, por favor intenta de nuevo.",
       }
 
@@ -290,7 +300,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
       {
         id: "initial-message",
         role: "assistant",
-        content: "¡Hola! Para continuar, elegí una de las siguientes opciones 👇",
+        content: "¡Hola! Soy Caramelo 👋 ¿Qué querés festejar?",
       },
     ])
     setShowOptions(true)
@@ -314,7 +324,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
 
   return (
     <div className="flex flex-col w-full h-full bg-gray-50 overflow-hidden">
-      <div className="bg-red-600 p-4 shadow-md flex-shrink-0">
+      <div className="bg-[#1d0f16] p-4 shadow-md flex-shrink-0">
         <div className="flex items-center gap-3 max-w-4xl mx-auto">
           
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
@@ -322,7 +332,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
           </div>
           <div className="flex-1">
             <h1 className="text-white font-bold text-lg">Caramelo</h1>
-            <p className="text-red-100 text-sm">Tu asistente para eventos</p>
+            <p className="text-rose-200 text-sm">Tu asistente para eventos</p>
           </div>
           {onClose && (
             <button
@@ -341,10 +351,11 @@ export default function ChatBot({ onClose }: ChatBotProps) {
         className="flex-1 overflow-y-auto p-4 min-h-0 overscroll-contain"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <div className="max-w-4xl mx-auto space-y-4 pb-6">
+        <div ref={listaRef} className="max-w-4xl mx-auto space-y-4 pb-24 sm:pb-2">
           {messages.map((message) => (
             <div
               key={message.id}
+              data-respuesta={message.tema ? true : undefined}
               className={cn("flex items-start gap-3", message.role === "user" && "flex-row-reverse")}
             >
               <div
@@ -367,6 +378,16 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                 )}
               >
                 <div className="text-sm leading-relaxed whitespace-pre-line">{message.content}</div>
+                {message.tema && (
+                  <a
+                    href={`https://wa.me/5491170295182?text=${encodeURIComponent(`Hola, quiero consultar por: ${message.tema}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 block rounded-full bg-green-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-green-800"
+                  >
+                    Consultar por WhatsApp
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -374,16 +395,17 @@ export default function ChatBot({ onClose }: ChatBotProps) {
           {isTyping && <TypingIndicator />}
 
           {showOptions && (
-            <div className="mt-6 space-y-3 pb-32">
+            <div className="grid grid-cols-2 gap-2">
               {options.map((option) => (
-                <Button
+                <button
                   key={option.id}
+                  type="button"
                   onClick={() => handleOptionSelect(option.id)}
-                  variant="outline"
-                  className="w-full justify-start text-left h-auto py-3 px-4 hover:bg-red-50 hover:border-red-300 transition-colors text-gray-900"
+                  className="flex flex-col items-center gap-1 rounded-2xl border border-rose-200 bg-white px-2 py-3 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:border-red-500 hover:bg-red-50"
                 >
-                  <span className="text-sm font-medium">{option.label}</span>
-                </Button>
+                  <span className="text-2xl" aria-hidden>{option.icono}</span>
+                  {option.label}
+                </button>
               ))}
             </div>
           )}

@@ -1,36 +1,47 @@
-"use client";
-
-import React from "react";
+import Image from "next/image";
 import { Users, Utensils, Music, Calendar, Waves } from "lucide-react";
-import { Card, CardContent } from "./ui/card"; 
+import mesa from "./images/salon4.jpg";
+
+const services = [
+  { icon: Users, title: "Capacidad", desc: "Salón para hasta 100 invitados" },
+  { icon: Waves, title: "Quincho y pileta", desc: "Hasta 30 personas" },
+  { icon: Utensils, title: "Catering", desc: "Menús personalizados" },
+  { icon: Music, title: "Audio y video", desc: "Equipo profesional" },
+  { icon: Calendar, title: "Coordinación", desc: "Planificación completa" },
+];
 
 export default function Services() {
-  const services = [
-    { icon: Users, title: "Capacidad", desc: "Salón para hasta 100 invitados", color: "text-red-600" },
-    { icon: Waves, title: "Quincho y pileta", desc: "Hasta 30 personas", color: "text-red-600" },
-    { icon: Utensils, title: "Catering", desc: "Menús personalizados", color: "text-red-600" },
-    { icon: Music, title: "Audio/Video", desc: "Equipo profesional", color: "text-red-600" },
-    { icon: Calendar, title: "Coordinación", desc: "Planificación completa", color: "text-red-600" },
-  ];
-
   return (
-    <section id="servicios" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Nuestros Servicios</h2>
-          <p className="text-xl text-gray-600">Todo lo que necesitás para tu evento perfecto</p>
+    <section id="servicios" className="scroll-mt-16 bg-rose-50 py-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="relative h-72 overflow-hidden rounded-t-full sm:h-96 lg:h-[36rem]">
+          <Image
+            src={mesa}
+            alt="Mesa servida en el salón de Tauro's"
+            fill
+            placeholder="blur"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, i) => (
-            <Card key={i} className="text-center p-6 hover:shadow-lg transition-shadow">
-              <CardContent className="pt-6">
-                <service.icon className={`h-12 w-12 mx-auto mb-4 ${service.color}`} />
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{service.title}</h3>
-                <p className="text-gray-600">{service.desc}</p>
-              </CardContent>
-            </Card>
-          ))}
+        <div>
+          <h2 className="mb-3 text-4xl font-bold text-[#1d0f16] md:text-5xl">Nuestros servicios</h2>
+          <p className="mb-8 text-lg text-gray-600">Todo lo que necesitás para tu evento perfecto.</p>
+
+          <ul className="divide-y divide-rose-200">
+            {services.map(({ icon: Icon, title, desc }) => (
+              <li key={title} className="flex items-center gap-5 py-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-red-700 text-white">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold text-[#1d0f16]">{title}</h3>
+                  <p className="text-gray-600">{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
