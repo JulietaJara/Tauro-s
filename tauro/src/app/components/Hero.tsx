@@ -29,11 +29,11 @@ export default function Hero() {
 
       <div className="relative z-20 text-center text-white max-w-4xl mx-auto px-4">
         <h1 className="text-5xl md:text-7xl font-bold mb-6">
-          El Lugar Perfecto para
-          <span className="text-red-500 block">Tus Eventos</span>
+          Salón, quincho y pileta para
+          <span className="text-red-500 block">tus eventos</span>
         </h1>
         <p className="text-xl md:text-2xl mb-8 text-gray-200">
-          Elegancia y servicio excepcional para hacer de tu celebración un momento inolvidable
+          Cumpleaños, egresados, baby shower y más, en Ranelagh
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

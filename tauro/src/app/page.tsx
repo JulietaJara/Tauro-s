@@ -6,6 +6,7 @@ import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import Location from "./components/Location"
 import About from "./components/About"
+import Espacios from "./components/Espacios"
 import FloatingChatButton from "./components/floating-chat-button"
 
 
@@ -15,6 +16,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Espacios />
         <Services />
         <Gallery />
         <About />
@@ -26,4 +28,3 @@ export default function Home() {
     </div>
   )
 }
-

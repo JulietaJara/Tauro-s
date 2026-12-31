@@ -4,27 +4,34 @@ import Image from "next/image";
 import { Card } from "./ui/card"; 
 import { Badge } from "./ui/badge"; 
 import { useState } from "react";
-import foto1 from "./images/salon2.jpg";
-import foto2 from "./images/salon5.jpg";
-import foto3 from "./images/tauro1.png";
-import foto4 from "./images/salon1.jpg";
-import foto5 from "./images/dek8.jpg";
-import foto6 from "./images/salon6.jpg";
-import foto7 from "./images/salon3.jpg";
-import foto8 from "./images/salon4.jpg";
-import foto9 from "./images/pelotero4.jpg";
+import salon2 from "./images/salon2.jpg";
+import salon5 from "./images/salon5.jpg";
+import dek8 from "./images/dek8.jpg";
+import cancha2 from "./images/cancha2.jpg";
+import pelotero4 from "./images/pelotero4.jpg";
+import dek4 from "./images/dek4.jpg";
+import salon6 from "./images/salon6.jpg";
+import salon1 from "./images/salon1.jpg";
+import pelotero2 from "./images/pelotero2.jpg";
+import dek5 from "./images/dek5.jpg";
+import salon4 from "./images/salon4.jpg";
+import salon3 from "./images/salon3.jpg";
+import tauro1 from "./images/tauro1.png";
 
 const images = [
-  { src: foto1, tag: "Boda" },
-  { src: foto2, tag: "Quinceañera" },
-  { src: foto3, tag: "Evento Corporativo" },
-  { src: foto4, tag: "Boda" },
-  { src: foto5, tag: "Cumpleaños infantil" },
-  { src: foto7, tag: "Boda" },
-  { src: foto6, tag: "Cumpleaños infantil"},
-  { src: foto9, tag: "Cumpleaños infantil"},
-  { src: foto8, tag: "Cumpleaños adultos"},
-
+  { src: salon2, tag: "Salón" },
+  { src: salon5, tag: "Salón" },
+  { src: dek8, tag: "Inflable" },
+  { src: cancha2, tag: "Canchita" },
+  { src: pelotero4, tag: "Pelotero" },
+  { src: dek4, tag: "Deck" },
+  { src: salon6, tag: "Salón" },
+  { src: salon1, tag: "Salón" },
+  { src: pelotero2, tag: "Pelotero" },
+  { src: dek5, tag: "Deck" },
+  { src: salon4, tag: "Salón" },
+  { src: salon3, tag: "Salón" },
+  { src: tauro1, tag: "Cumpleaños infantil" },
 ];
 
 export default function Gallery() {
@@ -35,7 +42,7 @@ export default function Gallery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Galería de Eventos</h2>
-          <p className="text-xl text-gray-600">Momentos únicos capturados en nuestro salón</p>
+          <p className="text-xl text-gray-600">Momentos únicos en nuestros espacios</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -44,7 +51,8 @@ export default function Gallery() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={img.src}
-                  alt={`Evento ${i + 1}`}
+                  alt={`${img.tag} de Tauro's, foto ${i + 1}`}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />

@@ -45,6 +45,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
     { id: "E", label: "Matinee" },
     { id: "F", label: "Baby Shower" },
     { id: "G", label: "Primer añito" },
+    { id: "H", label: "Quincho y pileta" },
   ]
 
   const responses: Record<string, string> = {
@@ -164,7 +165,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
       "🎭 Una animadora",
       "👶 Persona a cargo del cuidado de los niños",
       "🍽 Encargado de cocina",
-      "metrical",
+      "🎱 Metegol",
       "🌈 Sala blanda",
       "🎈 Inflable",
       "🏟️ Canchita de fútbol",
@@ -234,6 +235,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
       "🌿 Jardín y deck",
       "📽️ Proyector",
     ].join("\n"),
+    H: "¡Ya habilitamos el quincho y la pileta! Escribinos por WhatsApp al +54 9 11 7029-5182 para consultar disponibilidad y condiciones.",
   }
 
   const handleOptionSelect = (option: string) => {
@@ -299,7 +301,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
   )
 
   return (
-    <div className="flex flex-col w-full h-screen bg-gray-50 fixed inset-0 overflow-hidden">
+    <div className="flex flex-col w-full h-full bg-gray-50 overflow-hidden">
       <div className="bg-red-600 p-4 shadow-md flex-shrink-0">
         <div className="flex items-center gap-3 max-w-4xl mx-auto">
           
