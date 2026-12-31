@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
-import { Users, Utensils, Music, Calendar, Waves, Flame } from "lucide-react";
+import { Users, Utensils, Music, Calendar, Waves } from "lucide-react";
 import { Card, CardContent } from "./ui/card"; 
 
 export default function Services() {
   const services = [
-    { icon: Users, title: "Capacidad", desc: "Hasta 100 invitados", color: "text-red-600" },
-    { icon: Waves, title: "Pileta", desc: "Ya habilitada", color: "text-red-600" },
-    { icon: Flame, title: "Quincho", desc: "Ya habilitado", color: "text-red-600" },
+    { icon: Users, title: "Capacidad", desc: "Salón para hasta 100 invitados", color: "text-red-600" },
+    { icon: Waves, title: "Quincho y pileta", desc: "Hasta 30 personas", color: "text-red-600" },
     { icon: Utensils, title: "Catering", desc: "Menús personalizados", color: "text-red-600" },
     { icon: Music, title: "Audio/Video", desc: "Equipo profesional", color: "text-red-600" },
     { icon: Calendar, title: "Coordinación", desc: "Planificación completa", color: "text-red-600" },

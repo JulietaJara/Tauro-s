@@ -235,7 +235,19 @@ export default function ChatBot({ onClose }: ChatBotProps) {
       "🌿 Jardín y deck",
       "📽️ Proyector",
     ].join("\n"),
-    H: "¡Ya habilitamos el quincho y la pileta! Escribinos por WhatsApp al +54 9 11 7029-5182 para consultar disponibilidad y condiciones.",
+    H: [
+      "Quincho y pileta - Para hasta 30 personas",
+      "",
+      "Incluye:",
+      "🎱 Metegol",
+      "⚽ Cancha",
+      "🔥 Parrilla",
+      "🏊 Pileta",
+      "🍽️ Vajilla",
+      "",
+      "Opción con cuidadora: 8 horas",
+      "Opción con personal completo: 6 horas, con parrillero, animadora, moza y cuidadora",
+    ].join("\n"),
   }
 
   const handleOptionSelect = (option: string) => {
