@@ -8,7 +8,6 @@ import salon3 from "./images/salon3.jpg";
 import salon4 from "./images/salon4.jpg";
 import salon5 from "./images/salon5.jpg";
 import salon6 from "./images/salon6.jpg";
-import tauro1 from "./images/tauro1.png";
 import pelotero1 from "./images/pelotero1.jpg";
 import pelotero2 from "./images/pelotero2.jpg";
 import pelotero4 from "./images/pelotero4.jpg";
@@ -19,33 +18,54 @@ import dek5 from "./images/dek5.jpg";
 import dek6 from "./images/dek6.jpg";
 import dek7 from "./images/dek7.jpg";
 import dek8 from "./images/dek8.jpg";
-import cancha2 from "./images/cancha2.jpg";
+import mesitas1 from "./images/mesitas.jpeg";
+import mesitas2 from "./images/mesitas2.jpeg";
+import juego from "./images/juego.jpeg";
+import pile1 from "./images/pileta1.jpg"
+import pile2 from "./images/pileta2.jpg";
+import pile3 from "./images/pileta3.jpg";
+import cancha1 from "./images/cancha1.jpeg";
+import cancha2 from "./images/cancha2.jpeg";
+import quincho1 from "./images/quincho1.jpeg";
+import cumple from "./images/cumple.jpeg";
+import cumple2 from "./images/cumple2.jpeg";
 
-type Categoria = "Cumpleaños" | "Salón" | "Pelotero" | "Inflable" | "Deck y cancha";
+
+type Categoria = "Quincho y pileta" | "Cumpleaños" | "Salón" | "Pelotero" | "Inflable" | "Deck y cancha";
 type Foto = { src: StaticImageData; categoria: Categoria; texto: string };
 
-// El orden de esta lista es el orden en que se ven las fotos.
 const fotos: Foto[] = [
   { src: salon6, categoria: "Cumpleaños", texto: "Decoración de cumpleaños y pista iluminada" },
   { src: salon5, categoria: "Salón", texto: "Mesas con moños lilas" },
   { src: pelotero4, categoria: "Pelotero", texto: "Pileta de pelotas" },
+  { src: pile1, categoria: "Quincho y pileta", texto: "Pileta"},
   { src: dek8, categoria: "Inflable", texto: "Inflable con toboganes" },
   { src: salon2, categoria: "Salón", texto: "Alfombra roja para la ceremonia" },
   { src: pelotero1, categoria: "Pelotero", texto: "Tobogán tubo y puente" },
+  { src: pile2, categoria: "Quincho y pileta", texto: "Pileta"},
+  { src: cumple, categoria: "Cumpleaños", texto: "Decoración de cumpleaños y pista iluminada" },
   { src: cancha2, categoria: "Deck y cancha", texto: "Canchita" },
   { src: salon4, categoria: "Salón", texto: "Mesa servida" },
+  { src: pile3, categoria: "Quincho y pileta", texto: "Pileta"},
   { src: dek5, categoria: "Deck y cancha", texto: "Metegol en el deck" },
+  { src: cancha1, categoria: "Deck y cancha", texto: "Canchita" },
   { src: pelotero6, categoria: "Pelotero", texto: "Juegos blandos" },
   { src: salon3, categoria: "Salón", texto: "Mesas vestidas de gala" },
+  { src: mesitas2, categoria: "Pelotero", texto: "Juegos blandos" },
   { src: dek6, categoria: "Inflable", texto: "Castillo inflable" },
+  { src: cumple2, categoria: "Cumpleaños", texto: "Decoración de cumpleaños y pista iluminada" },
   { src: pelotero2, categoria: "Pelotero", texto: "Torre de juegos" },
+  { src: mesitas1, categoria: "Pelotero", texto: "Juegos blandos" },
   { src: salon1, categoria: "Salón", texto: "Salón armado para un evento" },
   { src: dek4, categoria: "Deck y cancha", texto: "Deck con vista al jardín" },
   { src: dek7, categoria: "Inflable", texto: "Inflable en el deck" },
+  { src: juego, categoria: "Pelotero", texto: "Juegos blandos" },
   { src: pelotero5, categoria: "Pelotero", texto: "Escalera al pelotero" },
+  { src: quincho1, categoria: "Quincho y pileta", texto: "Pileta"},
+
 ];
 
-const filtros = ["Todas", "Cumpleaños", "Salón", "Pelotero", "Inflable", "Deck y cancha"] as const;
+const filtros = ["Todas", "Cumpleaños", "Quincho y pileta", "Salón", "Pelotero", "Inflable", "Deck y cancha"] as const;
 const CANTIDAD_INICIAL = 9;
 
 export default function Gallery() {
